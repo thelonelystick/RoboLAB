@@ -46,6 +46,37 @@ function battery(){$('battery').textContent=Math.round(state.battery)+'%';$('bat
 const messages={forward:['Moving','DRIVE','Drive motors moving the robot forward.'],back:['Reverse','DRIVE','Drive motors reversing.'],left:['Turning','DRIVE','Left turn: motor control engaged.'],right:['Turning','DRIVE','Right turn: motor control engaged.'],wave:['Waving','GESTURE','Servo motor lifting the arm to wave.'],scan:['Scanning','SENSOR','Distance sensor scan simulated.'],dance:['Demo','DEMO','Running a demonstration of coordinated motion.']};
 function command(action){if(action==='reset'){Object.assign(state,{heading:0,x:0,z:0,head:0,arm:0,battery:100,action:'idle',mark:''});$('head').value=0;$('arm').value=0;$('headValue').textContent='0°';$('armValue').textContent='0°';battery();setStatus('Ready','IDLE','System reset. Battery recharged.');return}if(action==='stop'){state.action='idle';setStatus('Ready','IDLE','Movement stopped.');return}if(!messages[action])return;state.action=action;state.until=performance.now()+({wave:3400,scan:4200,dance:6500}[action]||850);setStatus(...messages[action])}
 document.querySelectorAll('[data-action]').forEach(b=>b.addEventListener('click',()=>command(b.dataset.action)));
+const voiceButton=$('voiceCommand'),voiceHelp=$('voiceHelp');
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SpeechRecognition){voiceButton.disabled=true;voiceHelp.textContent='Voice commands are not supported by this browser. Try a browser with speech recognition support.'}
+else{
+const recognition=new SpeechRecognition();
+let listening=false;
+recognition.lang='en-US';recognition.continuous=false;recognition.interimResults=false;
+function updateVoiceButton(){voiceButton.textContent=listening?'■ Stop listening':'🎙 Start voice command';voiceButton.setAttribute('aria-pressed',String(listening));voiceButton.classList.toggle('listening',listening)}
+function voiceAction(transcript){
+const phrase=transcript.toLowerCase().replace(/[^\w\s]/g,' ').replace(/\s+/g,' ').trim().replace(/^please\s+/,'').replace(/^robot\s+/,'');
+const actions={forward:['forward','go forward','move forward','ahead','move ahead'],back:['back','go back','backward','go backward','move backward','reverse'],left:['left','turn left','go left','move left'],right:['right','turn right','go right','move right'],stop:['stop','halt'],wave:['wave','wave hello'],scan:['scan','scan area','scan surroundings'],dance:['dance','demo','demonstrate','start demo'],reset:['reset','reset robot']};
+return Object.entries(actions).find(([,phrases])=>phrases.includes(phrase))?.[0];
+}
+recognition.onresult=event=>{
+const transcript=event.results[0][0].transcript.trim(),action=voiceAction(transcript);
+voiceHelp.textContent='Heard: “'+transcript+'”.';
+if(action)command(action);
+else setStatus('Command not recognized','VOICE','Heard: "'+transcript+'". Try forward, turn left, wave, scan, demo, stop, or reset.');
+};
+recognition.onerror=event=>{
+const messages={'not-allowed':'Microphone access was denied. Allow microphone access and try again.','service-not-allowed':'Speech recognition is blocked by the browser.','no-speech':'No speech was detected. Try again.','audio-capture':'No microphone is available.','network':'The speech recognition service could not be reached. Check your connection and try again.'};
+const message=messages[event.error]||'Voice recognition failed ('+event.error+'). Try again or use the on-screen controls.';
+voiceHelp.textContent=message;setStatus('Voice input unavailable','VOICE',message);
+};
+recognition.onend=()=>{listening=false;updateVoiceButton()};
+voiceButton.addEventListener('click',()=>{
+if(listening){voiceHelp.textContent='Voice listening stopped.';recognition.stop();return}
+listening=true;updateVoiceButton();voiceHelp.textContent='Listening… Say a command.';
+try{recognition.start()}catch(error){listening=false;updateVoiceButton();voiceHelp.textContent='Could not start voice recognition. Try again or use the on-screen controls.';setStatus('Voice input unavailable','VOICE',error.message)}
+});
+}
 document.addEventListener('keydown',e=>{if(['INPUT','BUTTON','TEXTAREA','SELECT'].includes(document.activeElement.tagName))return;let a={ArrowUp:'forward',ArrowDown:'back',ArrowLeft:'left',ArrowRight:'right',' ':'stop'}[e.key];if(a){e.preventDefault();command(a)}});
 $('head').addEventListener('input',e=>{state.head=+e.target.value;$('headValue').textContent=state.head+'°';$('log').textContent='Head servo angle adjusted.'});
 $('arm').addEventListener('input',e=>{state.arm=+e.target.value;$('armValue').textContent=state.arm+'°';$('log').textContent='Arm servo angle adjusted.'});

@@ -5,7 +5,7 @@ An offline interactive Class IX STEM/robotics project. The 3D robot is rendered 
 ## Run
 1. Extract the ZIP.
 2. Open `index.html` in Chrome, Edge, Firefox, or another modern browser.
-3. Use the arrow buttons or keyboard arrows to move the robot, Wave/Scan/Demo for animations, and the sliders for head and arm servo angles. Drag the model to orbit and scroll to zoom.
+3. Use the arrow buttons or keyboard arrows to move the robot, Wave/Scan/Demo for animations, and the sliders for head and arm servo angles. Select **Start voice command** and allow microphone access to command the robot by voice (for example, “move forward”, “turn left”, “wave”, or “stop”). Voice recognition requires a supported browser and may require HTTPS or localhost; the browser's speech service may also require an internet connection and may process audio outside this app. RoboLab does not record or store audio. Drag the model to orbit and scroll to zoom.
 4. Review the parts and take the three-question knowledge check.
 
 ## Explain at school
