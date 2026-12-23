@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>RoboLab — Virtual Robotics Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="#"><span class="logo">R</span> Robo<span>Lab</span></a><nav><a href="#lab">Simulator</a><a href="#learn">Explore</a><a href="#quiz">Knowledge check</a></nav><span class="badge"><i></i> OFFLINE READY</span></header>
+<main>
+<section class="intro"><span class="eyebrow">STEM PROJECT / VIRTUAL ROBOTICS</span><h1>Build curiosity.<br><em>Bring robots to life.</em></h1><p>Explore the anatomy of an interactive 3D robot, control its movements and see how sensors, motors and a controller work together.</p><a class="primary" href="#lab">Enter the lab <span>↘</span></a></section>
+<section id="lab" class="lab"><div class="section-title"><div><span class="eyebrow">01 / SIMULATOR</span><h2>Meet R-01<span>.</span></h2></div><span class="pill">REAL-TIME 3D MODEL</span></div>
+<div class="workstation">
+<div class="viewport"><canvas id="scene" aria-label="Interactive three-dimensional robot. Drag to rotate; use control buttons or arrow keys to move."></canvas><div class="viewtop"><span><i></i> LIVE SIMULATION</span><span>R-01 / UNIT 001</span></div><div class="viewbottom"><span>DRAG TO ORBIT · SCROLL TO ZOOM</span><button id="resetView" title="Reset camera">⟳ View</button></div></div>
+<aside class="controls"><div class="control-head"><div><span class="eyebrow">CONTROL PANEL</span><h3>Command center</h3></div><span class="status" id="mode">IDLE</span></div><div class="metrics"><div><span>BATTERY</span><strong id="battery">100%</strong><div class="meter"><b id="batteryFill"></b></div></div><div><span>ACTIVITY</span><strong id="activity">Ready</strong><small>Simulation</small></div></div>
+<p class="label">DRIVE CONTROL <span>Arrow keys</span></p><div class="dpad"><button data-action="forward" aria-label="Move forward">↑</button><button data-action="left" aria-label="Turn left">←</button><button data-action="stop" aria-label="Stop">■</button><button data-action="right" aria-label="Turn right">→</button><button data-action="back" aria-label="Move backward">↓</button></div>
+<p class="label">ROBOT ACTIONS</p><div class="action-grid"><button data-action="wave">👋 Wave</button><button data-action="scan">◎ Scan</button><button data-action="dance">♫ Demo</button><button data-action="reset">↺ Reset</button></div>
+<label class="range">Head rotation <output id="headValue">0°</output><input id="head" type="range" min="-65" max="65" value="0"></label>
+<label class="range">Arm lift <output id="armValue">0°</output><input id="arm" type="range" min="0" max="100" value="0"></label></aside>
+</div>
+<div class="console"><div><span class="eyebrow">SYSTEM LOG</span><p id="log" aria-live="polite">System online. Awaiting command.</p></div><span>◉ SIMULATED TELEMETRY</span></div>
+</section>
+<section id="learn" class="learn"><div class="section-title"><div><span class="eyebrow">02 / ROBOT ANATOMY</span><h2>Every part has a purpose<span>.</span></h2></div><p>Choose a component to highlight it in the 3D model.</p></div>
+<div class="parts">
+<button class="part" data-part="sensor"><span class="particon">◎</span><small>01 / INPUT</small><h3>Sensors</h3><p>Detect light, distance and obstacles. They send input signals to the controller.</p><span class="learnmore">Highlight component ↗</span></button>
+<button class="part" data-part="controller"><span class="particon">▦</span><small>02 / PROCESS</small><h3>Controller</h3><p>The robot's brain. It processes sensor data and decides which actions to perform.</p><span class="learnmore">Highlight component ↗</span></button>
+<button class="part" data-part="motor"><span class="particon">⚙</span><small>03 / OUTPUT</small><h3>Motors</h3><p>Convert electrical energy into motion. Motors move joints and drive wheels.</p><span class="learnmore">Highlight component ↗</span></button>
+<button class="part" data-part="power"><span class="particon">ϟ</span><small>04 / ENERGY</small><h3>Power supply</h3><p>The battery supplies electrical energy to the robot's electronics and motors.</p><span class="learnmore">Highlight component ↗</span></button>
+</div>
+<div class="flow"><span>Sense</span><b>→</b><span>Process</span><b>→</b><span>Act</span><b>→</b><span>Repeat</span></div>
+</section>
+<section id="quiz" class="quiz"><div><span class="eyebrow">03 / KNOWLEDGE CHECK</span><h2>Think like a roboticist<span>.</span></h2><p>Three quick questions to check what you learned.</p></div><div class="question"><small id="qCount">QUESTION 1 / 3</small><h3 id="qText"></h3><div id="answers"></div><p id="feedback" aria-live="polite"></p><button class="primary" id="next" disabled>Next question →</button></div></section>
+</main><footer><div class="brand"><span class="logo">R</span> Robo<span>Lab</span></div><span>Class IX · Robotics school project · Educational simulation</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑</a></footer>
+<script src="script.js"></script>
+</body></html>
